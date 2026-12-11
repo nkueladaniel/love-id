@@ -473,7 +473,7 @@ const voiceBtn=(key,label)=>S.voice&&S.voice[key]?`<button class="voice" data-vo
 document.addEventListener('click',e=>{const b=e.target.closest('[data-voice]');if(b)playVoice(b,b.dataset.voice)});
 
 /* ───── INVITATION + GATE ───── */
-async function openInvite(){const s=$('#s-invite');s.classList.add('open');rain(['✦','🌹'],18);await sleep(900);if(S&&S.chapters&&LS.get('k')){s.classList.remove('open');if(LS.get('mode')==='hunt'){await enterHunt(false)}else{goChapter(LS.get('cur',0),true)}return}show('s-gate');setTimeout(()=>$('#gateI').focus(),700)}
+async function openInvite(){const s=$('#s-invite');s.classList.add('open');rain(['✦','🌹'],18);await sleep(900);if(S&&S.chapters&&LS.get('k')){s.classList.remove('open');if(!LS.get('seen')){runTrailer()}else if(LS.get('mode')==='hunt'){await enterHunt(false)}else{goChapter(LS.get('cur',0),true)}return}show('s-gate');setTimeout(()=>$('#gateI').focus(),700)}
 function toCover(){$('#menu').classList.remove('on');const s=$('#s-invite');s.classList.remove('open');s.querySelectorAll('.fadeup').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});show('s-invite')}
 $('#seal').onclick=openInvite;$('#openInv').onclick=openInvite;
 const WRONG=["Hmm… l'agent n'est pas convaincu 🤨","Presque ! Pense à Netflix… 🎬","Ça se boit, c'est orange, c'est à nous 🥭"];let wi=0;
@@ -618,9 +618,8 @@ async function boot(){
  if(location.hash==='#king'){king();return}
  const k=LS.get('k');
  if(k){$('#loading').classList.add('on');try{await setK(b64d(k));await loadStory();$('#loading').classList.remove('on');
-   if(LS.get('mode')==='hunt'){await enterHunt(false);return}
-   if(!LS.get('seen')){runTrailer();return}
-   goChapter(LS.get('cur',0),true);return}catch(e){LS.del('k');$('#loading').classList.remove('on')}}
+   if(!LS.get('seen')){show('s-invite');return}
+   show('s-invite');return}catch(e){LS.del('k');$('#loading').classList.remove('on')}}
  show('s-invite')}
 window.addEventListener('hashchange',()=>{if(location.hash==='#king')king()});
 boot();
