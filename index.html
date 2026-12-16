@@ -373,6 +373,37 @@ img,video{display:block;max-width:100%}
  .pc h3{font-size:20pt;margin:2mm 0}
  .pc .c{font-family:"Special Elite",monospace;font-size:22pt;letter-spacing:.1em;margin-top:3mm;color:#521B2B}
  .pc .s{position:absolute;bottom:5mm;right:6mm;font-family:Caveat,cursive;font-size:14pt}}
+
+/* v7 : Are you ready + radio du Professeur + mission en attente */
+#s-ask,#s-radio,#s-wait{display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 24px) 22px calc(var(--sb) + 24px);text-align:center}
+#s-ask{background:radial-gradient(120% 80% at 50% 35%,#5d1f31 0%,var(--bd) 70%)}
+.ask .l1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:58px;letter-spacing:.14em;color:var(--gold2);opacity:0;animation:fu 1.2s .2s forwards}
+.ask .l2{font-size:12px;letter-spacing:.4em;color:var(--gold);margin-top:2px;opacity:0;animation:fu 1s .7s forwards}
+.ask p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;color:var(--ivory);margin:46px 0 26px;opacity:0;animation:fu 1s 1.4s forwards}
+.ask .b{display:flex;flex-direction:column;gap:12px;align-items:center;opacity:0;animation:fu 1s 2s forwards}
+.ask .b .btn{min-width:230px}
+.ask .no{background:none;border:0;color:var(--gold2);font-size:14px;min-height:30px;margin-top:6px;opacity:.85}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#s-radio{background:#0c0a0b;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.rw{width:100%;max-width:460px}
+.rtop{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Special Elite",monospace;font-size:14px;letter-spacing:.25em;color:#ff5a4f}
+.rtop .dot{width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 12px #ff3b30;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.freq{font-family:monospace;font-size:12px;letter-spacing:.2em;color:#9b8c7e;margin-top:8px}
+#wave{width:100%;height:170px;margin:26px 0 18px;display:block}
+.prof{font-family:"Special Elite",monospace;font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.subs{min-height:120px;font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.25;color:var(--ivory);margin-top:14px;transition:opacity .35s}
+.rw .btn{margin-top:22px;min-width:230px}
+.rw .tap{color:#cbb;font-size:15px;margin-top:22px}
+#s-wait{background:radial-gradient(120% 80% at 50% 20%,#5d1f31 0%,var(--bd) 70%)}
+.ww{width:100%;max-width:440px;background:var(--ivory);border-radius:22px;padding:26px 22px;box-shadow:0 40px 80px -30px #000;text-align:left}
+.ww .stp{display:inline-block;font-family:"Special Elite",monospace;color:#a3202c;border:2px solid #a3202c;border-radius:6px;padding:3px 10px;letter-spacing:.15em;transform:rotate(-4deg);font-size:14px}
+.ww h2{font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1.05;margin:16px 0 10px;color:var(--bx)}
+.ww ol{margin:0 0 14px;padding-left:22px;font-size:17px;line-height:1.7}
+.ww p{margin:0 0 14px;color:var(--soft)}
+.ww .err{color:#a3202c;min-height:22px;margin:8px 0 0;font-size:15px}
+.ww .again{background:none;border:0;color:var(--bx);text-decoration:underline;font-size:15px;margin-top:6px;min-height:40px}
+.nomusic .musb,.nomusic [data-mel]{display:none!important}
 </style>
 </head>
 <body>
@@ -395,6 +426,10 @@ img,video{display:block;max-width:100%}
  </div>
 </section>
 
+
+<section class="scr" id="s-ask" aria-label="Prête ?"><div class="ask"><div class="l1">LOVE ID</div><div class="l2">THE SECRET SPECIAL DAY</div><p>Are you ready, Inspectrice?</p><div class="b"><button class="btn gold" id="askYes">Yes ✦</button><button class="no" id="askNo">Pas encore…</button></div></div></section>
+<section class="scr" id="s-radio" aria-label="Transmission"><div class="rw"><div class="rtop"><span class="dot"></span>TRANSMISSION ENTRANTE</div><div class="freq">FRÉQ. 17.12 · CANAL CABIN 10 · CRYPTÉ</div><canvas id="wave"></canvas><div class="prof">— LE PROFESSEUR —</div><div class="subs" id="subs"></div><button class="btn gold" id="radioOk" style="visibility:hidden">Message reçu ✦</button></div></section>
+<section class="scr" id="s-wait" aria-label="Mission en attente"><div class="ww"><span class="stp">MISSION EN ATTENTE</span><h2>Prépare-toi, Inspectrice.</h2><ol><li>Une douche.</li><li>Habille-toi exactement comme tu veux.</li><li>Envoie une photo au Professeur.</li></ol><p>Il te répondra avec le code de départ. Ton passeport s'ouvrira avec.</p><form class="field" id="readyF" autocomplete="off"><input id="readyI" placeholder="Code de départ…" autocapitalize="characters" autocorrect="off" spellcheck="false"><button class="btn bx">OK</button></form><p class="err" id="readyE" aria-live="polite"></p><button class="again" id="replay">Réécouter le message</button></div></section>
 <section class="scr bars" id="s-trailer" aria-label="Bande-annonce"><div id="tstage"></div><button id="skip">Passer ›</button></section>
 
 <section class="scr" id="s-chap">
@@ -432,7 +467,7 @@ async function kdf(pw,salt){const base=await crypto.subtle.importKey('raw',new T
 async function dec(key,buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))}
 async function fetchBuf(p){const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error(p);return r.arrayBuffer()}
 async function setK(raw){K=raw;KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
-async function loadStory(){S=JSON.parse(new TextDecoder().decode(await dec(KEY,await fetchBuf('data/story.bin'))))}
+async function loadStory(){S=JSON.parse(new TextDecoder().decode(await dec(KEY,await fetchBuf('data/story.bin'))));document.body.classList.toggle('nomusic',!(S.music&&S.music.length))}
 /* media */
 const MC={};
 function media(rel){if(MC[rel])return MC[rel];const m=S.manifest[rel];if(!m)return Promise.reject(rel);MC[rel]=fetchBuf('m/'+m[0]+'.bin').then(b=>dec(KEY,b)).then(d=>URL.createObjectURL(new Blob([d],{type:m[1]})));return MC[rel]}
@@ -465,7 +500,7 @@ function note(m,w,d){const o=ac.createOscillator(),g=ac.createGain();o.type='tri
 function loop(){let w=ac.currentTime+.05;const b=.36;MEL.forEach(([m,d])=>{if(m){note(m,w,b*d);note(m-24,w,b*d*.9)}w+=b*d});timer=setTimeout(loop,(w-ac.currentTime)*1000)}
 function stopAll(){if(timer){clearTimeout(timer);timer=null}if(curAudio){curAudio.pause();curAudio=null}curTrk=-1;$$('.trk').forEach(t=>t.classList.remove('on'));$$('.musb').forEach(b=>b.setAttribute('aria-pressed','false'))}
 async function playTrack(i){stopAll();const tr=S&&S.music[i];if(!tr)return;const u=await media(tr.file);curAudio=new Audio(u);curTrk=i;curAudio.play().catch(()=>{});curAudio.onended=()=>playTrack((i+1)%S.music.length);$$('.trk').forEach((t,k)=>t.classList.toggle('on',k===i));$$('.musb').forEach(b=>b.setAttribute('aria-pressed','true'))}
-function startMusic(){if(S&&S.music&&S.music.length){playTrack(0);return}try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!timer)loop();$$('.musb').forEach(b=>b.setAttribute('aria-pressed','true'))}catch(e){}}
+function startMusic(){if(S&&S.music&&S.music.length){playTrack(0);return}}
 document.addEventListener('click',e=>{const b=e.target.closest('.musb');if(!b)return;if(b.getAttribute('aria-pressed')==='true')stopAll();else startMusic()});
 let voiceA=null;
 async function playVoice(btn,key){const rel=S.voice[key];if(!rel)return;if(voiceA&&!voiceA.paused){voiceA.pause();btn.classList.remove('play');return}stopAll();voiceA=new Audio(await media(rel));voiceA.play();btn.classList.add('play');voiceA.onended=()=>btn.classList.remove('play')}
@@ -473,7 +508,7 @@ const voiceBtn=(key,label)=>S.voice&&S.voice[key]?`<button class="voice" data-vo
 document.addEventListener('click',e=>{const b=e.target.closest('[data-voice]');if(b)playVoice(b,b.dataset.voice)});
 
 /* ───── INVITATION + GATE ───── */
-async function openInvite(){const s=$('#s-invite');s.classList.add('open');rain(['✦','🌹'],18);await sleep(900);if(S&&S.chapters&&LS.get('k')){s.classList.remove('open');if(!LS.get('seen')){runTrailer()}else if(LS.get('mode')==='hunt'){await enterHunt(false)}else{goChapter(LS.get('cur',0),true)}return}show('s-gate');setTimeout(()=>$('#gateI').focus(),700)}
+async function openInvite(){const s=$('#s-invite');s.classList.add('open');rain(['✦','🌹'],18);await sleep(900);if(S&&S.chapters&&LS.get('k')){s.classList.remove('open');if(!LS.get('seen')){runTrailer()}else if(!LS.get('ready')){show('s-ask')}else if(LS.get('mode')==='hunt'){await enterHunt(false)}else{goChapter(LS.get('cur',0),true)}return}show('s-gate');setTimeout(()=>$('#gateI').focus(),700)}
 function toCover(){$('#menu').classList.remove('on');const s=$('#s-invite');s.classList.remove('open');s.querySelectorAll('.fadeup').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});show('s-invite')}
 $('#seal').onclick=openInvite;$('#openInv').onclick=openInvite;
 const WRONG=["Hmm… l'agent n'est pas convaincu 🤨","Presque ! Pense à Netflix… 🎬","Ça se boit, c'est orange, c'est à nous 🥭"];let wi=0;
@@ -496,8 +531,31 @@ async function runTrailer(){show('s-trailer');trailerOn=true;const st=$('#tstage
   else if(f.k==='flash'){const d=`<div class="flash">${f.ms.map((m,k)=>`<img data-m="${m}" alt="" style="animation-delay:${k*.35}s">`).join('')}</div><div class="tx" style="background:rgba(0,0,0,.55);padding:14px 22px;border-radius:12px"><h3>Des centaines de souvenirs plus tard…</h3></div>`;await frame(d,'',3800)}
   else if(f.k==='logo')await frame(`<div class="logo"><div class="l1">LOVE ID</div><div class="l2">THE SECRET SPECIAL DAY</div><div class="l3">Starring Israella · 17 · 12</div></div>`,'',4200)}
  if(trailerOn)endTrailer()}
-function endTrailer(){trailerOn=false;$('#tstage').innerHTML='';LS.set('seen',1);goChapter(LS.get('chap',0),true)}
+function endTrailer(){trailerOn=false;$('#tstage').innerHTML='';LS.set('seen',1);if(!LS.get('ready'))show('s-ask');else goChapter(LS.get('chap',0),true)}
 $('#skip').onclick=endTrailer;
+/* v7 : prête ? / radio / mission en attente */
+let radioOn=false,rAC=null,rNoise=null,rAn=null;
+$('#askNo').onclick=()=>{const b=$('#askNo');b.textContent=['Prends ton temps… mais pas trop.','Le Professeur attend.','Allez, Inspectrice 😉'][Math.floor(Math.random()*3)]};
+$('#askYes').onclick=()=>radio();
+$('#replay').onclick=()=>radio();
+function waveLoop(){const cv=$('#wave');if(!cv)return;const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);let t=0;const buf=new Uint8Array(256);
+ (function fr(){if(!radioOn)return;t+=1;g.clearRect(0,0,W,Hh);let amp=.18+.12*Math.sin(t/9);if(rAn){rAn.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));amp=Math.max(.08,m/90)}else if(window.speechSynthesis&&speechSynthesis.speaking){amp=.35+.35*Math.abs(Math.sin(t/3.1)*Math.sin(t/7.3))}
+  for(let L=0;L<3;L++){g.beginPath();g.lineWidth=L?1:2.2;g.strokeStyle=L?'rgba(226,201,143,.35)':'#E2C98F';for(let x=0;x<=W;x+=3){const n=(Math.random()-.5)*(L?6:3);const y=Hh/2+Math.sin(x/(14+L*9)+t/(4+L))*amp*Hh*.42*Math.sin(Math.PI*x/W)+n;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  requestAnimationFrame(fr)})()}
+function staticNoise(on,vol){try{if(!rAC)rAC=new (window.AudioContext||window.webkitAudioContext)();rAC.resume();if(rNoise){try{rNoise.stop()}catch(e){}rNoise=null}if(!on)return;const len=rAC.sampleRate*2,b=rAC.createBuffer(1,len,rAC.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(Math.random()<.02?1:.35);const src=rAC.createBufferSource();src.buffer=b;src.loop=true;const bp=rAC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.7;const g=rAC.createGain();g.gain.value=vol;src.connect(bp).connect(g).connect(rAC.destination);src.start();rNoise=src;rNoise._g=g}catch(e){}}
+async function radio(){show('s-radio');radioOn=true;rAn=null;$('#radioOk').style.visibility='hidden';const subs=$('#subs');subs.textContent='';waveLoop();
+ const lines=S.radio||[];staticNoise(true,.22);await sleep(1400);if(rNoise&&rNoise._g)rNoise._g.gain.value=.035;
+ const showLine=async(l,ms)=>{subs.style.opacity=0;await sleep(250);subs.textContent=l;subs.style.opacity=1;await sleep(ms)};
+ const rel=S.voice&&S.voice.intro;
+ if(rel){try{const u=await media(rel);const a=new Audio(u);a.playsInline=true;try{const src=rAC.createMediaElementSource(a);const hp=rAC.createBiquadFilter();hp.type='highpass';hp.frequency.value=320;const lp=rAC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;rAn=rAC.createAnalyser();rAn.fftSize=512;src.connect(hp).connect(lp).connect(rAn).connect(rAC.destination)}catch(e){}
+   await a.play();const per=(a.duration&&isFinite(a.duration)?a.duration*1000:lines.length*3500)/Math.max(1,lines.length);for(const l of lines){if(!radioOn)break;await showLine(l,per-250)}await new Promise(r=>{if(a.ended)r();a.onended=r;setTimeout(r,4000)})}catch(e){await speakLines(lines,showLine)}}
+ else await speakLines(lines,showLine);
+ staticNoise(true,.2);await sleep(700);staticNoise(false);radioOn=false;subs.style.opacity=1;subs.textContent='Fin de transmission.';$('#radioOk').style.visibility='visible'}
+async function speakLines(lines,showLine){const ss=window.speechSynthesis;let v=null;if(ss){const vs=ss.getVoices();v=vs.find(x=>/^fr/i.test(x.lang)&&/male|thomas|daniel|nicolas|homme/i.test(x.name))||vs.find(x=>/^fr/i.test(x.lang))}
+ for(const l of lines){if(!radioOn)break;if(ss&&v){const u=new SpeechSynthesisUtterance(l);u.voice=v;u.lang=v.lang;u.rate=.92;u.pitch=.8;const done=new Promise(r=>{u.onend=r;u.onerror=r;setTimeout(r,9000)});ss.speak(u);await showLine(l,200);await done;await sleep(250)}else await showLine(l,Math.max(2600,l.length*65))}}
+$('#radioOk').onclick=()=>{show('s-wait');setTimeout(()=>$('#readyI').focus(),400)};
+$('#readyF').onsubmit=async e=>{e.preventDefault();const v=norm($('#readyI').value);if(!v)return;if((S.readyCodes||[]).includes(v)){LS.set('ready',1);rain(['✦','🌹','🕵🏾‍♀️'],40);$('#readyE').textContent='';await titleCard('✦','Passeport activé','Bon voyage, Inspectrice',1900);goChapter(0,true)}else{$('#readyE').textContent='Code refusé. Le Professeur ne l\'a pas encore envoyé ?';const f=$('#readyF');f.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300})}};
+
 
 /* ───── CHAPTERS ───── */
 let chap=0;
