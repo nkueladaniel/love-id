@@ -577,6 +577,13 @@ img,video{display:block;max-width:100%}
 .bsheet h4{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--bx);margin:0 0 4px}
 .bsheet p{margin:0 0 12px;color:var(--soft)}
 .bsheet .err{color:#a02a3a;min-height:1.4em;margin-top:6px}
+
+#tbc{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f3ebdd;animation:fadeIn 1.2s ease both}
+#tbc .tt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(38px,11vw,72px);min-height:1.2em;letter-spacing:.02em}
+#tbc .ts{margin-top:18px;letter-spacing:.4em;font-size:12px;color:var(--gold);opacity:0;transition:opacity 2s}
+#tbc.done .ts{opacity:1}
+#tbc .tx{position:absolute;top:calc(var(--st) + 14px);right:16px;border:0;background:none;color:#888;font-size:22px;padding:10px}
+@keyframes fadeIn{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -863,7 +870,7 @@ function renderFinale(hs,f){const done=H.length-1;hs.innerHTML=`<div class="wrap
  hs.scrollTop=0;hydrate(hs);hs.querySelectorAll('#flines div').forEach((d,i)=>setTimeout(()=>d.classList.add('in'),500+i*1200));rain(['👑','🌹','✨'],40);
  const no=$('#no'),yn=$('#yn');const run=()=>{const w=yn.clientWidth-no.offsetWidth,h=yn.clientHeight-no.offsetHeight;no.style.left=Math.random()*w+'px';no.style.top=Math.random()*h+'px';no.textContent=['Non','Sûre ?','Raté 😏','Impossible'][Math.floor(Math.random()*4)]};no.onpointerenter=run;no.onclick=e=>{e.preventDefault();run()};
  $('#yes').onclick=()=>{yn.style.display='none';$('#won').classList.add('on');rain(['💗','🎉','👑','🥭','🌹','✨'],100)};$('#backStory').onclick=()=>goChapter(0);
- const lf=$('#lastF');if(lf){const open=()=>{$('#lastV').innerHTML=voiceBtn(f.audio,'Un dernier mot, avec ma voix');lf.style.display='none'};if(LS.get('lastkey'))open();
+ const lf=$('#lastF');if(lf){const open=()=>{$('#lastV').innerHTML=voiceBtn(f.audio,'Un dernier mot, avec ma voix')+(f.day?`<h3 class="h" style="color:var(--gold2);margin-top:30px;text-align:center">Notre journée · 17 décembre</h3><div class="mos in">${f.day.map((m,i)=>`<div class="media mt" style="--r:${((i*37)%9)-4}deg;--dl:${(i%8)*.09}s">${M(m)}</div>`).join('')}</div>`:'')+(f.audio2&&S.voice[f.audio2]?`<div style="margin-top:22px">${voiceBtn(f.audio2,'Hey princesse…')}</div><div class="next"><button class="btn gold" id="tbcB">Fin de l'épisode ✦</button></div>`:'');lf.style.display='none';hydrate($('#lastV'));const tb=$('#tbcB');if(tb)tb.onclick=()=>{const o=document.createElement('div');o.id='tbc';o.innerHTML='<div class="tt"></div><div class="ts">LOVE ID · SAISON 2</div><button class="tx" aria-label="Fermer">✕</button>';document.body.appendChild(o);const s='To be continued…';let k=0;const tt=o.querySelector('.tt');const ti=()=>{if(k<=s.length){tt.textContent=s.slice(0,k++);setTimeout(ti,k<3?400:160)}else o.classList.add('done')};setTimeout(ti,1200);o.querySelector('.tx').onclick=()=>o.remove()}};if(LS.get('lastkey'))open();
   lf.onsubmit=e=>{e.preventDefault();const v=norm($('#lastI').value);if(!v)return;if((S.lastKeys||[]).includes(v)){LS.set('lastkey',1);$('#lastE').textContent='';rain(['🌙','✨','💗'],50);open()}else{$('#lastE').textContent='Ce n\'est pas la bonne clé.'}}}}
 
 /* ───── KING ───── */
