@@ -1,6 +1,8 @@
 /* Israella Life : calendrier commun, progrès de chacun, rappels. */
 const WD=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
 const RMD=[[-1,'Pas de rappel'],[0,"À l'heure"],[15,'15 min avant'],[60,'1 h avant'],[1440,'La veille']];
+const FOR={both:'💞 Nous deux',I:'💗 Pour moi',D:'👑 Pour le King'};
+const forOf=x=>x.fixed?'f':(x.for||'both');
 const REP={none:'Une seule fois',weekly:'Chaque semaine',monthly:'Chaque mois',yearly:'Chaque année'};
 const addD=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
 function occ(it,k){if(!it.date||k<it.date)return false;const r=it.repeat||'none';if(r==='none')return k===it.date;const a=new Date(it.date+'T12:00'),b=new Date(k+'T12:00');
@@ -17,14 +19,14 @@ async function renderCal(){
  if(!calM){calM=today.slice(0,7)}if(!calSel)calSel=today;
  const [y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),start=new Date(first);start.setDate(1-first.getDay());
  let cells='';for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),L=onDay(ev,k);if(i>=35&&d.getMonth()!==m-1)break;
-  cells+=`<button class="cd2 ${d.getMonth()!==m-1?'out':''} ${k===today?'tod':''} ${k===calSel?'sel':''}" data-day="${k}"><span>${d.getDate()}</span><i>${L.slice(0,3).map(x=>`<em class="${x.author==='D'?'d':x.fixed?'f':''}"></em>`).join('')}</i></button>`}
+  cells+=`<button class="cd2 ${d.getMonth()!==m-1?'out':''} ${k===today?'tod':''} ${k===calSel?'sel':''}" data-day="${k}"><span>${d.getDate()}</span><i>${L.slice(0,3).map(x=>`<em class="${{D:'d',I:'',both:'b',f:'f'}[forOf(x)]}"></em>`).join('')}</i></button>`}
  const sel=onDay(ev,calSel);
  const up=[],seen=new Set();for(let i=0;i<45&&up.length<6;i++){const k=addD(today,i);onDay(ev,k).forEach(x=>{const id=x.id||x.title;if(up.length<6&&!seen.has(id)){seen.add(id);up.push([k,x])}})}
- const row=(x,k)=>`<div class="ev" ${x.fixed?'':`data-cev="${esc(x.id)}"`}><div class="ic">${esc(x.emoji||'📅')}</div><div class="tx"><div class="tm">${k?new Date(k+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+' · ':''}${x.time?esc(x.time)+(x.end?' – '+esc(x.end):''):'Toute la journée'}</div><b>${esc(x.title)}</b><span>${x.author==='D'?'👑 Ajouté par le King':x.fixed?'⭐ Grand jour':'💗 Ajouté par toi'}${x.repeat&&x.repeat!=='none'?' · '+REP[x.repeat].toLowerCase():''}${x.remind!=null&&x.remind>=0?' · 🔔':''}</span></div></div>`;
- t.innerHTML=`<div class="hero"><small>NOTRE CALENDRIER</small><div class="big">Ce que l'un ajoute, l'autre le voit. Avec un rappel si tu veux 🔔</div></div>
+ const row=(x,k)=>`<div class="ev" ${x.fixed?'':`data-cev="${esc(x.id)}"`}><div class="ic">${esc(x.emoji||'📅')}</div><div class="tx"><div class="tm">${k?new Date(k+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+' · ':''}${x.time?esc(x.time)+(x.end?' – '+esc(x.end):''):'Toute la journée'}</div><b>${esc(x.title)}</b><span>${x.fixed?'⭐ Grand jour':{both:'💞 À deux',I:'💗 Pour toi',D:'👑 Pour le King'}[forOf(x)]+(x.author==='D'?' · ajouté par le King':' · ajouté par toi')}${x.repeat&&x.repeat!=='none'?' · '+REP[x.repeat].toLowerCase():''}${x.remind!=null&&x.remind>=0?' · 🔔':''}</span></div></div>`;
+ t.innerHTML=`<div class="hero"><small>NOTRE CALENDRIER</small><div class="big">Vous pouvez tous les deux ajouter et modifier : pour toi, pour le King, ou à deux 🔔</div></div>
  <div class="card"><div class="calh"><button class="lnk" id="cPrev">‹</button><b>${first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b><button class="lnk" id="cNext">›</button></div>
   <div class="calg">${WD.map(w=>`<div class="wd">${w[0]}</div>`).join('')}${cells}</div>
-  <div class="leg"><span><em></em>Toi</span><span><em class="d"></em>Le King</span><span><em class="f"></em>Grand jour</span></div></div>
+  <div class="leg"><span><em></em>Toi</span><span><em class="d"></em>Le King</span><span><em class="b"></em>À deux</span><span><em class="f"></em>Grand jour</span></div></div>
  <div class="card"><h2>${new Date(calSel+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()}<button class="lnk" id="cAdd">+ Ajouter</button></h2>${sel.length?sel.map(x=>row(x)).join(''):'<p class="empty">Rien ce jour-là.</p>'}</div>
  <div class="card"><h2>BIENTÔT</h2>${up.length?up.map(([k,x])=>row(x,k)).join(''):'<p class="empty">Rien dans les 30 prochains jours.</p>'}</div>`;
  $('#cPrev').onclick=()=>{const d=new Date(y,m-2,1);calM=ymd(d).slice(0,7);renderCal()};
@@ -33,9 +35,10 @@ async function renderCal(){
  $('#cAdd').onclick=()=>editCal(null);
  $$('[data-cev]').forEach(b=>b.onclick=()=>{const x=ev.find(e=>String(e.id)===b.dataset.cev);if(x)editCal(x)});
 }
-function editCal(x){const it=x||{title:'',date:calSel||today,time:'',end:'',repeat:'none',days:[],remind:15,emoji:'💞'};const can=!x||x.mine;
- sheet(`<h3>${x?(can?'Modifier':'Rendez-vous du King 👑'):'Ajouter au calendrier'}</h3>
- <label>Quoi ?</label><input id="ct" value="${esc(it.title)}" placeholder="Ex. Église, ciné, examen, appel…" ${can?'':'disabled'}>
+function editCal(x){const it=x||{title:'',date:calSel||today,time:'',end:'',repeat:'none',days:[],remind:15,emoji:'💞',for:'both'};const can=true;
+ sheet(`<h3>${x?'Modifier':'Ajouter au calendrier'}</h3>
+ <label>Quoi ?</label><input id="ct" value="${esc(it.title)}" placeholder="Ex. Église, ciné, examen, appel…">
+ <label>Pour qui ?</label><div class="chips" id="cfor">${Object.entries(FOR).map(([k,v])=>`<button type="button" data-for="${k}" class="${(it.for||'both')===k?'on':''}">${v}</button>`).join('')}</div>
  <div class="row2"><div><label>Date</label><input type="date" id="cd" value="${esc(it.date)}" ${can?'':'disabled'}></div><div><label>Icône</label><input id="ce" value="${esc(it.emoji||'💞')}" maxlength="4" ${can?'':'disabled'}></div></div>
  <div class="row2"><div><label>Heure</label><input type="time" id="ch" value="${esc(it.time||'')}" ${can?'':'disabled'}></div><div><label>Fin</label><input type="time" id="cf" value="${esc(it.end||'')}" ${can?'':'disabled'}></div></div>
  <label>Répéter</label><select id="cr" ${can?'':'disabled'}>${Object.entries(REP).map(([k,v])=>`<option value="${k}" ${it.repeat===k?'selected':''}>${v}</option>`).join('')}</select>
@@ -44,8 +47,9 @@ function editCal(x){const it=x||{title:'',date:calSel||today,time:'',end:'',repe
  ${can?`<div style="display:flex;gap:10px;margin-top:14px"><button class="btn w" id="cs">Enregistrer</button>${x?'<button class="btn lt" id="cx">Supprimer</button>':''}</div>`:'<p class="empty">Seul le King peut changer ce rendez-vous.</p>'}`,r=>{
   const cr=r.querySelector('#cr');cr.onchange=()=>{r.querySelector('#cw').hidden=cr.value!=='weekly'};
   r.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+  r.querySelectorAll('[data-for]').forEach(b=>b.onclick=()=>r.querySelectorAll('[data-for]').forEach(y=>y.classList.toggle('on',y===b)));
   const s=r.querySelector('#cs');if(s)s.onclick=async()=>{const title=r.querySelector('#ct').value.trim(),date=r.querySelector('#cd').value;if(!title||!date){toast('Mets au moins un titre et une date');return}
-   const meta={time:r.querySelector('#ch').value,end:r.querySelector('#cf').value,repeat:cr.value,days:[...r.querySelectorAll('[data-wd].on')].map(b=>+b.dataset.wd),remind:+r.querySelector('#cm').value,emoji:r.querySelector('#ce').value||'💞'};
+   const meta={time:r.querySelector('#ch').value,end:r.querySelector('#cf').value,repeat:cr.value,days:[...r.querySelectorAll('[data-wd].on')].map(b=>+b.dataset.wd),remind:+r.querySelector('#cm').value,emoji:r.querySelector('#ce').value||'💞',for:(r.querySelector('[data-for].on')||{dataset:{for:'both'}}).dataset.for};
    if(meta.repeat==='weekly'&&!meta.days.length)meta.days=[new Date(date+'T12:00').getDay()];
    try{if(x)await Space.upd(x.id,{text:title,date,meta});else await Space.add({type:'rdv',author:ME,text:title,date,meta});closeSheet();calSel=date;calM=date.slice(0,7);renderCal();toast(x?'Modifié':'Ajouté au calendrier 💞')}catch(e){toast('Envoi impossible')}};
   const d=r.querySelector('#cx');if(d)d.onclick=async()=>{await Space.del(x.id);closeSheet();renderCal();toast('Supprimé')}})}
